@@ -1,25 +1,29 @@
-def valid_parentheses(string):
-    cont= 0
-    string2=""
-    
-    for s in string:
-        if s == '(' or s == ')':
-            string2+=s
+"""Check whether parentheses in a string are balanced and ordered."""
 
-    for i in string:
-        if i == '(':
-            cont+=1
-        elif i == ')':
-            cont-=1
-    
-    if string2[0] == ')' or string2[-1] == '(':
-        print (False)
-    elif len(string) == 0 or cont == 0:
-        print (True)
-    elif cont != 0:
-        print (False)
+import argparse
+import sys
 
 
-valid_parentheses("() ( ( )) ( ()) ()()() ((()))")
+def valid_parentheses(text):
+    depth = 0
+    for character in text:
+        if character == '(':
+            depth += 1
+        elif character == ')':
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
 
-valid_parentheses("())(")
+
+def main():
+    parser = argparse.ArgumentParser(description='Check the balance and order of parentheses in text.')
+    parser.add_argument('text', help='text to check')
+    args = parser.parse_args()
+    valid = valid_parentheses(args.text)
+    print('Valid' if valid else 'Invalid')
+    return 0 if valid else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
